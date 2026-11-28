@@ -1,1 +1,4 @@
 production/meshy-regeneration-v2/throne-owner-0.2.12/prepared-assets/** -text
+# Keep packaged text identical to the 0.2.16 release on Windows and Unix.
+mod/packaging/manifest.json text eol=lf
+mod/packaging/README.md text eol=lf

@@ -1,0 +1,36 @@
+name: Build from public references
+on:
+  push:
+    branches: [codex/mod-source-0.2.16]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Build release ZIP
+        shell: pwsh
+        working-directory: mod/tools
+        run: ./build.ps1 -PublicReferences
+      - name: Verify the packaged files and placement
+        shell: pwsh
+        working-directory: mod/tools
+        run: |
+          $zipPath = (Resolve-Path '../../dist/BoobeesValuables-0.2.16.zip').Path
+          $archive = [IO.Compression.ZipFile]::OpenRead($zipPath)
+          try {
+            $dlls = @($archive.Entries | Where-Object FullName -like '*.dll')
+            if ($archive.Entries.Count -ne 67 -or $dlls.Count -ne 1 -or $dlls[0].FullName -ne 'plugins/BoobeesValuables/BoobeesValuables.dll') {
+              throw 'Unexpected release package contents'
+            }
+          } finally { $archive.Dispose() }
+          dotnet run --project placement/PlacementTests.csproj -c Release -- $zipPath ../../dist/placement.json

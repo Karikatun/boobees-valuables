@@ -7,7 +7,8 @@ param(
   [string]$Blender,
   [string]$OutputDirectory,
   [string]$FFmpeg,
-  [switch]$IncludeCoop = $true
+  [switch]$IncludeCoop = $true,
+  [switch]$PublicReferences
 )
 $ErrorActionPreference = 'Stop'
 
@@ -19,9 +20,14 @@ if (!$PreparedAssets -and $IncludeCoop -and $manifest.version_number -in @('0.2.
 }
 if (!$OutputDirectory) { $OutputDirectory = Join-Path $source 'dist' }
 $OutputDirectory = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
-$documents = [Environment]::GetFolderPath('MyDocuments')
-$reference = Join-Path $documents 'ChatGPT/repo/repo-modding'
-if (!$RepoLibPath) {
+if ($PublicReferences -and ($PSBoundParameters.ContainsKey('GameRoot') -or $RepoLibPath -or $BepInExCore)) {
+  throw 'Choose either -PublicReferences or local dependency paths.'
+}
+if ((!$PublicReferences -and !$RepoLibPath) -or (!$PreparedAssets -and (!$Blender -or !$FFmpeg))) {
+  $documents = [Environment]::GetFolderPath('MyDocuments')
+  $reference = Join-Path $documents 'ChatGPT/repo/repo-modding'
+}
+if (!$PublicReferences -and !$RepoLibPath) {
   $RepoLibPath = Join-Path $reference '.cache/Obruchnik-dev/BepInEx/plugins/Zehs-REPOLib/REPOLib.dll'
 }
 if (!$PreparedAssets -and (!$Blender -or !$FFmpeg)) {
@@ -67,6 +73,12 @@ if ($IncludeCoop) {
 $env:DOTNET_CLI_HOME = Join-Path $work 'dotnet'
 $env:DOTNET_NOLOGO = '1'
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
+if ($PublicReferences) {
+  $GameRoot = Join-Path $work 'references'
+  & (Join-Path $PSScriptRoot 'restore-public-references.ps1') -Destination $GameRoot
+  $RepoLibPath = Join-Path $GameRoot 'REPOLib.dll'
+  $BepInExCore = Join-Path $GameRoot 'BepInEx/core'
+}
 $built = Join-Path $work 'compiled'
 $arguments = @('build', (Join-Path $source 'mod/BoobeesValuables.csproj'), '-c', 'Release',
     "-p:GameRoot=$GameRoot", "-p:RepoLibPath=$RepoLibPath", '-p:NuGetAudit=false',

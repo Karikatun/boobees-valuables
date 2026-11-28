@@ -12,14 +12,18 @@ Ten bee-themed valuables for R.E.P.O.
 
 ## Building the mod
 
-Version 0.2.16 uses the plugin source in `mod/Runtime`. To build a release package, install a .NET SDK and have R.E.P.O., BepInEx 5 and REPOLib 4.5.1 available locally.
+Version 0.2.16 includes the plugin source, models, textures, sounds and packaging images. From a fresh clone, use PowerShell 7 and the .NET 9 SDK. The first command below downloads compile-time references over HTTPS and builds the mod.
 
-The models, textures, audio and packaging images are included in this branch. Run the following PowerShell command from the repository root, substituting the paths to your installed dependencies.
+```powershell
+./mod/tools/build.ps1 -PublicReferences
+```
+
+The resulting archive is `dist/BoobeesValuables-0.2.16.zip`. For another build, pass a fresh directory with `-OutputDirectory`. The public build uses versioned downloads from NuGet.org, the BepInEx feed and Thunderstore. The download URLs, SHA-256 digests and the Unity 6 material signature used for game 0.5.1 are in the [reference restore script](mod/tools/restore-public-references.ps1).
+
+To build against your own installed game, use this command instead:
 
 ```powershell
 ./mod/tools/build.ps1 -GameRoot '<R.E.P.O. folder>' -BepInExCore '<BepInEx/core folder>' -RepoLibPath '<path to REPOLib.dll>'
 ```
-
-The resulting archive is `dist/BoobeesValuables-0.2.16.zip`. To rebuild, pass a fresh output directory with `-OutputDirectory`.
 
 For development, testing and project-specific agent skills, see the [agent guide](AGENTS.md).

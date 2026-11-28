@@ -1,0 +1,130 @@
+{
+  "version": "0.2.15",
+  "success": true,
+  "unity": "6000.3.17f1",
+  "fixedStep": 0.02,
+  "scope": "PhysX flat-floor fixture with packaged catalog and model bounds and production collider and mass-center code; no game extraction-platform or multiplayer run.",
+  "cases": 742,
+  "targetCases": 370,
+  "controlCasesSamePosture": 372,
+  "controlMaxFinalTiltDifference": 1.8688542999999953,
+  "controlSettlingThresholdDifferences": [
+    {
+      "asset": "14-boo-hug-pillow",
+      "angle": 20,
+      "direction": 315,
+      "baseline": -1.0,
+      "final": 3.22
+    },
+    {
+      "asset": "14-boo-hug-pillow",
+      "angle": 45,
+      "direction": 315,
+      "baseline": -1.0,
+      "final": 6.77999973
+    },
+    {
+      "asset": "14-boo-hug-pillow",
+      "angle": 65,
+      "direction": 45,
+      "baseline": -1.0,
+      "final": 6.08
+    }
+  ],
+  "sweepCases": 1060,
+  "horizonSeconds": 8,
+  "uprightToleranceDegrees": 1.5,
+  "floorToleranceM": 0.002,
+  "measurements": [
+    {
+      "asset": "03-hive-radio",
+      "state": "rest",
+      "localCenterY": -0.21,
+      "localCenterZ": 0.003,
+      "cases": 77,
+      "baselineUpright": 25,
+      "finalUpright": 77,
+      "movingReleases": 4,
+      "rightAngleReleases": 8,
+      "maxSettled": 1.38,
+      "maxFinalTilt": 0.0
+    },
+    {
+      "asset": "12-boo-box",
+      "state": "open",
+      "localCenterY": -0.22,
+      "localCenterZ": 0.065,
+      "cases": 77,
+      "baselineUpright": 38,
+      "finalUpright": 77,
+      "movingReleases": 4,
+      "rightAngleReleases": 8,
+      "maxSettled": 2.13999987,
+      "maxFinalTilt": 0.07401875
+    },
+    {
+      "asset": "12-boo-box",
+      "state": "rest",
+      "localCenterY": -0.22,
+      "localCenterZ": 0.065,
+      "cases": 77,
+      "baselineUpright": 39,
+      "finalUpright": 77,
+      "movingReleases": 4,
+      "rightAngleReleases": 8,
+      "maxSettled": 2.06,
+      "maxFinalTilt": 0.0656106
+    },
+    {
+      "asset": "13-boo-camera",
+      "state": "rest",
+      "localCenterY": -0.22,
+      "localCenterZ": -0.012,
+      "cases": 77,
+      "baselineUpright": 36,
+      "finalUpright": 77,
+      "movingReleases": 4,
+      "rightAngleReleases": 8,
+      "maxSettled": 2.22,
+      "maxFinalTilt": 0.201741189
+    },
+    {
+      "asset": "15-boo-bidons",
+      "state": "rest",
+      "localCenterY": -0.79,
+      "localCenterZ": 0.0,
+      "cases": 62,
+      "baselineUpright": 28,
+      "finalUpright": 62,
+      "movingReleases": 4,
+      "rightAngleReleases": 8,
+      "maxSettled": 2.78,
+      "maxFinalTilt": 0.0927874148
+    }
+  ],
+  "archive": {
+    "entries": 67,
+    "changed": [
+      "manifest.json",
+      "plugins/BoobeesValuables/BoobeesValuables.dll"
+    ],
+    "archives": {
+      "BoobeesValuables-0.2.14.zip": "b8b469235517728ab15d01165bba74eeb69647280c116a45807edd1c1d5e19e6",
+      "BoobeesValuables-0.2.15.zip": "7e8bdea2f0f0562d86b4fc83208a384e2003379f6469ca4f88eb1c748d44c7cb"
+    }
+  },
+  "compiledAssembly": {
+    "success": true,
+    "compared": 250,
+    "methodsChanged": [
+      "BoobeesValuables.BoobeesPlugin::MakePrefab",
+      "BoobeesValuables.CoopFactory::Register",
+      "BoobeesValuables.CoopFactory::ConfigureBounds",
+      "BoobeesValuables.CoopFactory::MakePhoto",
+      "BoobeesValuables.PropColliders::LocalMassCenter"
+    ]
+  },
+  "basePrefabPlacement": true,
+  "packagedCoopCatalog": true,
+  "harness2": "Propose-Probe-Compose methodology only"
+}

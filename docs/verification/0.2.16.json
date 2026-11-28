@@ -1,0 +1,81 @@
+{
+  "version": "0.2.16",
+  "method": "Propose-Probe-Compose (methodology-only)",
+  "gameStarted": false,
+  "unityEditorStarted": false,
+  "gameAssemblySha256": "fd720445ea0f5912062e71c9cabc90cdb17d95576112e48a4758baa29b5e878a",
+  "archiveSha256": "74133f2b2af6e00cbbf9d139588456a183e2e82b3b57cfda075faf3d52a225b6",
+  "baselines": [
+    "BoobeesValuables-0.2.15.zip"
+  ],
+  "baselineIlChecks": {
+    "version": "0.2.15.0",
+    "checks": {
+      "ValuableNoise::Report": false,
+      "ValuableNoise::ReportPeriodically": false,
+      "RadioCue::Update": false,
+      "DamageCue::PlayAt": false,
+      "CoopValuable::Update": false,
+      "CoopValuable::OnDurabilityLost": false,
+      "CoopValuable/<PrintAfterPhysics>d__*::MoveNext": false,
+      "CoopFeedback::Update": false,
+      "CoopFeedback::ThroneImpact": false
+    },
+    "success": false
+  },
+  "candidateIlChecks": {
+    "version": "0.2.16.0",
+    "checks": {
+      "ValuableNoise::Report": true,
+      "ValuableNoise::ReportPeriodically": true,
+      "RadioCue::Update": true,
+      "DamageCue::PlayAt": true,
+      "CoopValuable::Update": true,
+      "CoopValuable::OnDurabilityLost": true,
+      "CoopValuable/<PrintAfterPhysics>d__*::MoveNext": true,
+      "CoopFeedback::Update": true,
+      "CoopFeedback::ThroneImpact": true
+    },
+    "success": true
+  },
+  "build": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "fixture": "PASS: master/singleplayer guard, director guard, single shot, immediate/moving pulses, one-second spacing, vanilla mode and bounded pour radius",
+  "coopRules": {
+    "success": true,
+    "boxStrictlyBelow60": true,
+    "boxOnce": true,
+    "damageOnlyVoice": true,
+    "photoConserves600": true,
+    "failedPhotoNoDebit": true,
+    "photoReentryRejected": true,
+    "liquidMonotonic": true,
+    "liquidUprightStable": true,
+    "liquidSurfaceMatchesVolume": true,
+    "scope": "Executable pure C# rules only; no Unity, game, physics or network execution"
+  },
+  "archive": {
+    "entryCount": 67,
+    "changedEntries": [
+      "manifest.json",
+      "plugins/BoobeesValuables/BoobeesValuables.dll"
+    ],
+    "archiveSha256": "74133f2b2af6e00cbbf9d139588456a183e2e82b3b57cfda075faf3d52a225b6"
+  },
+  "baseRadiiMeters": {
+    "pour": [
+      2,
+      4
+    ],
+    "throne": 5,
+    "camera": 6,
+    "radio": 8,
+    "box": 9,
+    "pillow": 10,
+    "statue": 12
+  },
+  "loopMinimumIntervalSeconds": 1,
+  "scope": "Compile against installed game DLLs, inspect release IL, execute the production noise helper with stubbed game APIs, run existing pure co-op rules and compare archive entries. Live AI and Photon behavior require a game session."
+}

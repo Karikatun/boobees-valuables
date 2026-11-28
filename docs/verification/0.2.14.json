@@ -1,0 +1,58 @@
+{
+  "version": "0.2.14",
+  "scope": "Flat-floor PhysX in Unity Editor 6000.3.17f1. Native R.E.P.O. extraction-tray, grabbing, and multiplayer were not exercised.",
+  "unity": "6000.3.17f1",
+  "fixedStep": 0.02,
+  "harness2": "Propose-Probe-Compose methodology only",
+  "archive": {
+    "entries": 67,
+    "changed": [
+      "manifest.json",
+      "plugins/BoobeesValuables/BoobeesValuables.dll"
+    ],
+    "baselineSha256": "15926205ca8da407d96605351aaa79d2a9c88f29dff90eb027af10cdb18a349a",
+    "packageSha256": "b8b469235517728ab15d01165bba74eeb69647280c116a45807edd1c1d5e19e6"
+  },
+  "measurements": [
+    {
+      "asset": "04-honeycomb-lantern",
+      "variant": "candidate",
+      "centerY": -0.155,
+      "normalCases": 45,
+      "uprightCases": 45,
+      "movingCasesUpright": 4,
+      "maxSettled": 0.719999969,
+      "uprightAt85deg": 0
+    },
+    {
+      "asset": "04-honeycomb-lantern",
+      "variant": "released",
+      "centerY": 0.0,
+      "normalCases": 45,
+      "uprightCases": 9,
+      "movingCasesUpright": 0,
+      "maxSettled": 0.859999955,
+      "uprightAt85deg": 0
+    },
+    {
+      "asset": "06-cast-iron-boobee",
+      "variant": "candidate",
+      "centerY": -0.82,
+      "normalCases": 45,
+      "uprightCases": 45,
+      "movingCasesUpright": 4,
+      "maxSettled": 1.74,
+      "uprightAt85deg": 8
+    },
+    {
+      "asset": "06-cast-iron-boobee",
+      "variant": "released",
+      "centerY": -0.58,
+      "normalCases": 45,
+      "uprightCases": 41,
+      "movingCasesUpright": 0,
+      "maxSettled": 1.93999994,
+      "uprightAt85deg": 0
+    }
+  ]
+}

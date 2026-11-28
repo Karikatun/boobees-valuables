@@ -21,3 +21,5 @@ The models, textures, audio and packaging images are included in this branch. Ru
 ```
 
 The resulting archive is `dist/BoobeesValuables-0.2.16.zip`. To rebuild, pass a fresh output directory with `-OutputDirectory`.
+
+For development, testing and project-specific agent skills, see the [agent guide](AGENTS.md).

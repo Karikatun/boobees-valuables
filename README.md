@@ -12,13 +12,13 @@ Ten bee-themed valuables for R.E.P.O.
 
 ## Building the mod
 
-Version 0.2.16 includes the plugin source, models, textures, sounds and packaging images. From a fresh clone, use PowerShell 7 and the .NET 9 SDK. The first command below downloads compile-time references over HTTPS and builds the mod.
+Version 0.2.17 targets R.E.P.O. 0.5.4 (Unity 6000.3.28f1) and includes the plugin source, models, textures, sounds and packaging images. From a fresh clone, use PowerShell 7 and the .NET 10 SDK. The first command below downloads compile-time references over HTTPS and builds the mod.
 
 ```powershell
 ./mod/tools/build.ps1 -PublicReferences
 ```
 
-The resulting archive is `dist/BoobeesValuables-0.2.16.zip`. For another build, pass a fresh directory with `-OutputDirectory`. The public build uses versioned downloads from NuGet.org, the BepInEx feed and Thunderstore. The download URLs, SHA-256 digests and the Unity 6 material signature used for game 0.5.1 are in the [reference restore script](mod/tools/restore-public-references.ps1).
+The resulting archive is `dist/BoobeesValuables-0.2.17.zip`. For another build, pass a fresh directory with `-OutputDirectory`. The public build uses versioned downloads from NuGet.org, the BepInEx feed and Thunderstore. The plugin targets .NET Standard 2.1 for Unity Mono. Offline test executables target .NET 10. The portable build uses Unity 6000.3.26 reference assemblies and GameLibs 0.4.4 with the Unity 6 material signature. The exact local build uses the managed assemblies shipped with game 0.5.4. See the [reference restore script](mod/tools/restore-public-references.ps1).
 
 To build against your own installed game, use this command instead:
 

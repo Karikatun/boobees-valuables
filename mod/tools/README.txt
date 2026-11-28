@@ -24,7 +24,7 @@ Do not copy an isolation-patched REPOLib DLL into the test clone: the Unity API
 redirect is the single isolation mechanism. Old ad hoc launch commands omit
 -boobees-test-root and are rejected by the new preloader.
 
-Offline regression checks (.NET 9 SDK; no game launch):
+Offline regression checks (.NET 10 SDK; no game launch):
 
   dotnet run --project mod/tools/isolation/IsolationTests.csproj -c Release -p:GameRoot=<owned-clone> -- <fresh-evidence-folder> <owned-clone>
 

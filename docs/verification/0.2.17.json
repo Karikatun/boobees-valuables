@@ -1,0 +1,39 @@
+{
+  "mod": "0.2.17",
+  "sdk": "10.0.404",
+  "pluginTarget": ".NETStandard,Version=v2.1",
+  "dllVersion": "0.2.17.0",
+  "game": "0.5.4",
+  "steamBuild": 26893562,
+  "unityPlayer": "6000.3.28f1 (405e1800b434)",
+  "gameAssemblySHA256": "FD720445EA0F5912062E71C9CABC90CDB17D95576112E48A4758BAA29B5E878A",
+  "publicGameLibs": "0.4.4-ngd.0",
+  "publicUnity": "6000.3.26",
+  "packageEntries": 67,
+  "changedEntriesFrom0216": [
+    "manifest.json",
+    "plugins/BoobeesValuables/BoobeesValuables.dll"
+  ],
+  "methodBodies": 258,
+  "changedMethodBodiesFrom0216": [],
+  "publicVsInstalledMethodBodyDifferences": [],
+  "publicVsInstalledMemberSignatureDifferences": [],
+  "checkedMethodSignatures": [
+    "System.Void PhysGrabObjectImpactDetector::BreakRPC(System.Single,UnityEngine.Vector3,System.Int32,System.Boolean,Photon.Pun.PhotonMessageInfo)",
+    "System.Void PhysGrabObject::OverrideMaterial(UnityEngine.PhysicsMaterial,System.Single)"
+  ],
+  "installedBuildZipSHA256": "33ADF7A94D293DDBAC5DDDD4783B6679102B2398C1E944EEA32CB614BE0E40AB",
+  "nativePluginSHA256": "D135992178FE3C5C0589717A6F407BD79583362670A79D43BE6B22DB614C1DC4",
+  "gameStarted": false,
+  "passedOfflineTests": [
+    "CoopRulesTests",
+    "PhotoPaperChecks",
+    "CoopAssetChecks",
+    "CoopCatalogChecks",
+    "PlacementTests",
+    "IsolationTests",
+    "SheetSwayChecks",
+    "PillowBendChecks",
+    "PillowBreastChecks"
+  ]
+}

@@ -14,7 +14,7 @@ $ErrorActionPreference = 'Stop'
 
 $source = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $manifest = Get-Content -Raw -LiteralPath (Join-Path $source 'mod/packaging/manifest.json') | ConvertFrom-Json
-if (!$PreparedAssets -and $IncludeCoop -and $manifest.version_number -in @('0.2.15', '0.2.16')) {
+if (!$PreparedAssets -and $IncludeCoop -and $manifest.version_number -in @('0.2.15', '0.2.16', '0.2.17')) {
   $PreparedAssets = Join-Path $source 'production/meshy-regeneration-v2/throne-owner-0.2.12/prepared-assets'
   if (!(Test-Path -LiteralPath $PreparedAssets -PathType Container)) { throw "Missing 0.2.12 assets: $PreparedAssets" }
 }
@@ -82,10 +82,13 @@ if ($PublicReferences) {
 $built = Join-Path $work 'compiled'
 $arguments = @('build', (Join-Path $source 'mod/BoobeesValuables.csproj'), '-c', 'Release',
     "-p:GameRoot=$GameRoot", "-p:RepoLibPath=$RepoLibPath", '-p:NuGetAudit=false',
-    '-p:UseSharedCompilation=false', '--ignore-failed-sources', '-o', $built)
+    '-p:UseSharedCompilation=false', '--no-incremental', '--ignore-failed-sources', '-o', $built)
 if ($BepInExCore) { $arguments += "-p:BepInExCore=$BepInExCore" }
-& dotnet @arguments
-if ($LASTEXITCODE -ne 0) { throw 'Plugin build failed.' }
+Push-Location $source
+try {
+  & dotnet @arguments
+  if ($LASTEXITCODE -ne 0) { throw 'Plugin build failed.' }
+} finally { Pop-Location }
 Copy-Item -LiteralPath (Join-Path $built 'BoobeesValuables.dll') -Destination $plugin
 foreach ($file in @('manifest.json','icon.png','README.md')) {
   Copy-Item -LiteralPath (Join-Path $source "mod/packaging/$file") -Destination $package

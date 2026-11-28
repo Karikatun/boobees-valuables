@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '10.0.x'
       - name: Build release ZIP
         shell: pwsh
         run: ./mod/tools/build.ps1 -PublicReferences
@@ -24,7 +24,7 @@ jobs:
         shell: pwsh
         working-directory: mod/tools
         run: |
-          $zipPath = (Resolve-Path '../../dist/BoobeesValuables-0.2.16.zip').Path
+          $zipPath = (Resolve-Path '../../dist/BoobeesValuables-0.2.17.zip').Path
           $archive = [IO.Compression.ZipFile]::OpenRead($zipPath)
           try {
             $dlls = @($archive.Entries | Where-Object FullName -like '*.dll')

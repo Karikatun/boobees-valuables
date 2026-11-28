@@ -4,17 +4,17 @@
 
 ## Сборка из чистого клона
 
-Нужны Git, PowerShell 7 (`pwsh`), .NET 9 SDK и HTTPS-доступ к NuGet, реестру BepInEx и Thunderstore. В корне клона выполни одну команду:
+Нужны Git, PowerShell 7 (`pwsh`), .NET 10 SDK и HTTPS-доступ к NuGet, реестру BepInEx и Thunderstore. В корне клона выполни одну команду:
 
 ```powershell
 ./mod/tools/build.ps1 -PublicReferences
 ```
 
-Результат — `dist/BoobeesValuables-0.2.16.zip`. Скрипт скачивает закреплённые библиотеки для компиляции в рабочий каталог сборки и проверяет их SHA-256. Все ресурсы мода лежат в Git. Для повторной сборки укажи новый `-OutputDirectory`.
+Результат — `dist/BoobeesValuables-0.2.17.zip`. Скрипт скачивает закреплённые библиотеки для компиляции в рабочий каталог сборки и проверяет их SHA-256. Все ресурсы мода лежат в Git. Для повторной сборки укажи новый `-OutputDirectory`.
 
-Для версии 0.2.16 публичный GameLibs отстаёт от API игры 0.5.1. Скрипт подготовки зависимостей обновляет в сборочной копии сигнатуру `PhysGrabObject.OverrideMaterial` до используемого игрой типа `UnityEngine.PhysicsMaterial`. Это проверено для текущих вызовов мода. При добавлении обращений к новым API проверь их по целевой версии игры. Команда сборки с библиотеками установленной игры приведена в [README](README.md#building-the-mod).
+Целевая игра для 0.2.17 — R.E.P.O. 0.5.4 (Steam build 26893562, Unity 6000.3.28f1). Плагин собирается SDK .NET 10 для профиля Unity Mono `netstandard2.1`. Чистая сборка использует опубликованные GameLibs 0.4.4 и Unity 6000.3.26. Скрипт подготовки зависимостей обновляет в сборочной копии сигнатуру `PhysGrabObject.OverrideMaterial` до используемого игрой типа `UnityEngine.PhysicsMaterial`. Это проверено для текущих вызовов мода. При добавлении обращений к новым API проверь их по целевой версии игры. Команда сборки с библиотеками установленной игры приведена в [README](README.md#building-the-mod).
 
-Сверка Windows-сборки с публичным ZIP 0.2.16 показала совпадение SHA-256 всех 66 файлов помимо DLL и одинаковые IL-инструкции в 258 телах методов плагина. В ссылках DLL различаются версии сборок BepInEx, REPOLib и Photon3Unity3D. Работу в игре проверяй отдельно по процедуре ниже. [Релиз для сравнения](https://thunderstore.io/c/repo/p/BooBees/BoobeesValuables/v/0.2.16/)
+Для 0.2.17 сверены две сборки: по установленной игре 0.5.4 и по публичным зависимостям. Инструкции 258 методов и используемые сигнатуры совпали. Версии инструментов, SHA-256 пакета и результаты автономных тестов записаны в [отчёте 0.2.17](docs/verification/0.2.17.json).
 
 ## Где менять мод
 
@@ -23,11 +23,11 @@
 | Регистрация и цены | [BoobeesPlugin.cs](mod/Runtime/BoobeesPlugin.cs) регистрирует пять базовых предметов. [CoopFactory.cs](mod/Runtime/CoopFactory.cs) регистрирует ещё пять из [каталога](production/meshy-regeneration-v2/throne-owner-0.2.12/prepared-assets/coop/catalog.json). | Все десять входят в `Valuables - Generic`. Фотография создаётся камерой как отдельный сетевой prefab. |
 | Эффекты, деньги и кооператив | [CoopRules.cs](mod/Runtime/CoopRules.cs) задаёт правила. [CoopValuable.cs](mod/Runtime/CoopValuable.cs) применяет их и передаёт состояние по сети. [ValuableNoise.cs](mod/Runtime/ValuableNoise.cs) сообщает о шуме врагам. | Проверь повторный вызов, отказ действия и состояние у клиента. При успешной печати камера передаёт фотографии ровно 600. |
 | Геометрия, коллайдеры и спавн | [PropAssets.cs](mod/Runtime/PropAssets.cs) загружает BVB и карты. [PropColliders.cs](mod/Runtime/PropColliders.cs) и [PropPlacement.cs](mod/Runtime/PropPlacement.cs) задают опоры, центр масс и размещение. | Проверяй визуальную модель и коллайдеры вместе, включая запас на физический контакт. Для устойчивости важна ориентация после отпускания. |
-| Упаковка и версия | [build.ps1](mod/tools/build.ps1), [проект](mod/BoobeesValuables.csproj), [манифест](mod/packaging/manifest.json), атрибут `BepInPlugin` в коде. | При выпуске синхронизируй три версии. Скрипт автоматически выбирает подготовленные ресурсы только для 0.2.15 и 0.2.16. Для следующей версии явно передай `-PreparedAssets` с нужным каталогом или обнови выбор в скрипте. |
+| Упаковка и версия | [build.ps1](mod/tools/build.ps1), [проект](mod/BoobeesValuables.csproj), [манифест](mod/packaging/manifest.json), атрибут `BepInPlugin` в коде. | При выпуске синхронизируй три версии. Скрипт автоматически выбирает подготовленные ресурсы для версий 0.2.15–0.2.17. Для следующей версии явно передай `-PreparedAssets` с нужным каталогом или обнови выбор в скрипте. |
 
 ## Как проверить изменение
 
-Для быстрых проверок достаточно .NET 9 SDK. Запускай блок PowerShell из корня. В каталоге `mod/tools` файл `global.json` выбирает установленный SDK 9.x. Это позволяет использовать локальный набор библиотек для тестов `net9.0`, в том числе на машине, где также установлен SDK 10. Отчёты появятся в `dist/checks`.
+Для быстрых проверок достаточно .NET 10 SDK. Запускай блок PowerShell из корня. Корневой `global.json` выбирает установленный SDK 10.x для сборки и автономных тестов `net10.0`. Отчёты появятся в `dist/checks`.
 
 ```powershell
 $ErrorActionPreference='Stop'
@@ -49,7 +49,7 @@ try {
 Для проверки собранного ZIP выполни команду сборки из README, затем из корня запусти следующий блок. Если ZIP с таким именем уже есть, передай сборщику новый каталог через `-OutputDirectory` и подставь полученный путь.
 
 ```powershell
-$zip = (Resolve-Path 'dist/BoobeesValuables-0.2.16.zip').Path
+$zip = (Resolve-Path 'dist/BoobeesValuables-0.2.17.zip').Path
 $reports = (New-Item -ItemType Directory -Force 'dist/checks').FullName
 Push-Location mod/tools
 try {

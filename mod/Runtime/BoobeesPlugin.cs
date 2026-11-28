@@ -12,7 +12,7 @@ using UnityEngine.Networking;
 
 namespace BoobeesValuables
 {
-    [BepInPlugin(Id, "Boobees Valuables", "0.2.16")]
+    [BepInPlugin(Id, "Boobees Valuables", "0.2.17")]
     [BepInDependency("REPOLib", BepInDependency.DependencyFlags.HardDependency)]
     public sealed class BoobeesPlugin : BaseUnityPlugin
     {

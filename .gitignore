@@ -1,0 +1,6 @@
+bin/
+obj/
+__pycache__/
+/dist/
+/mod/packaging/icon.png
+/mod/packaging/images/

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>BoobeesSmoke</AssemblyName>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="SmokeProbe.cs" />
+    <Reference Include="BoobeesValuables"><HintPath>$(GameRoot)/BepInEx/plugins/BoobeesValuables/BoobeesValuables.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="REPOLib"><HintPath>$(GameRoot)/BepInEx/plugins/Zehs-REPOLib/REPOLib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx;0Harmony"><HintPath>$(GameRoot)/BepInEx/core/%(Identity).dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp;PhotonUnityNetworking;PhotonRealtime;Photon3Unity3D;UnityEngine;UnityEngine.CoreModule;UnityEngine.PhysicsModule;UnityEngine.AudioModule;UnityEngine.JSONSerializeModule;UnityEngine.ImageConversionModule;UnityEngine.AIModule">
+      <HintPath>$(GameRoot)/REPO_Data/Managed/%(Identity).dll</HintPath><Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

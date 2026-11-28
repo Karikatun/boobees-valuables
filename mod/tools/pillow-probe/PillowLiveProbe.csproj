@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>netstandard2.1</TargetFramework><LangVersion>9.0</LangVersion><Nullable>enable</Nullable><EnableDefaultCompileItems>false</EnableDefaultCompileItems><AssemblyName>BoobeesPillowLiveProbe</AssemblyName><DebugType>none</DebugType></PropertyGroup>
+  <ItemGroup><Compile Include="PillowLiveProbe.cs" />
+    <Reference Include="BepInEx;0Harmony"><HintPath>$(GameRoot)/BepInEx/core/%(Identity).dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="REPOLib"><HintPath>$(GameRoot)/BepInEx/plugins/Zehs-REPOLib/REPOLib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp;Newtonsoft.Json;PhotonUnityNetworking;PhotonRealtime;Photon3Unity3D;UnityEngine;UnityEngine.CoreModule;UnityEngine.PhysicsModule;UnityEngine.AudioModule;UnityEngine.JSONSerializeModule;UnityEngine.ImageConversionModule;UnityEngine.AIModule"><HintPath>$(GameRoot)/REPO_Data/Managed/%(Identity).dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

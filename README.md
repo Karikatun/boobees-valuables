@@ -14,14 +14,10 @@ Ten bee-themed valuables for R.E.P.O.
 
 Version 0.2.16 uses the plugin source in `mod/Runtime`. To build a release package, install a .NET SDK and have R.E.P.O., BepInEx 5 and REPOLib 4.5.1 available locally.
 
-The packaging script reads models, textures, audio, the package icon and gallery images. Extract those files from your copy of the BoobeesValuables 0.2.16 release as shown below. Run the commands from the repository root and substitute local paths.
+The models, textures, audio and packaging images are included in this branch. Run the following PowerShell command from the repository root, substituting the paths to your installed dependencies.
 
 ```powershell
-$release = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
-Expand-Archive -LiteralPath '<path to BoobeesValuables-0.2.16.zip>' -DestinationPath $release
-Copy-Item -LiteralPath (Join-Path $release 'icon.png') -Destination 'mod/packaging/icon.png'
-Copy-Item -LiteralPath (Join-Path $release 'images') -Destination 'mod/packaging' -Recurse -Force
-./mod/tools/build.ps1 -PreparedAssets (Join-Path $release 'plugins/BoobeesValuables/assets') -GameRoot '<R.E.P.O. folder>' -BepInExCore '<BepInEx/core folder>' -RepoLibPath '<path to REPOLib.dll>'
+./mod/tools/build.ps1 -GameRoot '<R.E.P.O. folder>' -BepInExCore '<BepInEx/core folder>' -RepoLibPath '<path to REPOLib.dll>'
 ```
 
 The resulting archive is `dist/BoobeesValuables-0.2.16.zip`. To rebuild, pass a fresh output directory with `-OutputDirectory`.

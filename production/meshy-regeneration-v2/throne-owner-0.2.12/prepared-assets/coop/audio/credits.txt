@@ -1,0 +1,14 @@
+BooBees additional valuable sounds
+
+Camera: "Polaroid Taking Picture" by satanicupsman
+https://freesound.org/people/satanicupsman/sounds/345906/
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+Edited: 0.35-3.75 s excerpt, mono conversion, gain and short fades.
+
+Bidons: "bottle-glugs.wav" by isbeorn
+https://freesound.org/people/isbeorn/sounds/553954/
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+Edited: 0-4.5 s excerpt, mono conversion, gain and 120 ms wrap crossfade.
+
+Source material: public HQ MP3 samples from Freesound.
+Box cue: original synthesis by the project. Existing pillow voice is separate.
